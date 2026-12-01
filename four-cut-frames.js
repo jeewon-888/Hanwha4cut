@@ -1,3 +1,5 @@
+import { studioFrames } from './studio-frames.js';
+
 export const stripSize = { width: 1200, height: 3600 };
 export const photoSize = { width: 1056, height: 660 };
 
@@ -6,6 +8,7 @@ export const frames = [
   { id: 'classic', name: 'HANWHA CLASSIC', color: '#ffffff', accent: '#ff6a13', logo: null, x: 72, top: 300, step: 704 },
   { id: 'moment', name: 'HANWHA MOMENT', color: '#ff6a13', accent: '#fff0df', x: 72, top: 282, step: 702 },
   { id: 'future', name: 'HANWHA FUTURE', color: '#191d25', accent: '#ff7735', logo: null, x: 72, top: 304, step: 702 },
+  ...studioFrames,
   ...[
     ['dark-eclipse', '다크 이클립스', 1205, 3591, [[176, 428, 858, 641], [176, 1108, 858, 626], [176, 1773, 858, 631], [176, 2442, 858, 631]]],
     ['retro-film', '레트로 필름', 602, 1795, [[104, 227, 407, 328], [104, 583, 420, 326], [104, 940, 427, 323], [104, 1294, 417, 328]]],
@@ -149,10 +152,15 @@ export function drawStrip(canvas, frame, photos = []) {
   ctx.setTransform(canvas.width / width, 0, 0, canvas.height / height, 0, 0);
   ctx.fillStyle = frame.color;
   ctx.fillRect(0, 0, width, height);
-  artwork[frame.id](ctx, frame);
+  const paint = frame.paint ?? artwork[frame.id];
+  paint(ctx, frame);
   for (let i = 0; i < 4; i++) {
     const y = frame.top + i * frame.step;
     const { x } = frame;
+    if (frame.border) {
+      ctx.fillStyle = frame.border;
+      ctx.fillRect(x - 6, y - 6, photoSize.width + 12, photoSize.height + 12);
+    }
     if (frame.id === 'moment') {
       ctx.fillStyle = frame.accent;
       ctx.fillRect(x - 10, y - 10, photoSize.width + 20, photoSize.height + 20);

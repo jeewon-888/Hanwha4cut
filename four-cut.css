@@ -180,7 +180,7 @@ legend { margin-bottom: .65rem; font-weight: 750; }
 #frames label:has(:focus-visible) { outline: 3px solid var(--rust); outline-offset: 3px; }
 #frames input { position: absolute; width: 1px; height: 1px; opacity: 0; }
 #frames span { width: 17px; height: 17px; border: 1px solid #3e211c40; border-radius: 50%; background: var(--swatch); }
-#frames img { width: 16px; height: 46px; flex: none; object-fit: contain; }
+#frames :is(img, canvas) { width: 16px; height: 46px; flex: none; object-fit: contain; }
 .result-preview { grid-area: preview; display: grid; place-items: center; padding: 1.5rem; border-radius: 25px; background: #ece0d4; }
 #preview { width: auto; height: min(64svh, 640px); max-width: 100%; object-fit: contain; box-shadow: 0 12px 26px #56392b40; }
 @media (max-width: 720px) {

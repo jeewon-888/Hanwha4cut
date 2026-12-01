@@ -389,10 +389,15 @@ const frameInputs = frames.map((frame, index) => {
   radio.name = 'frame';
   radio.checked = index === 0;
   radio.disabled = !isFrameReady(frame);
-  const chip = document.createElement(frame.overlay ? 'img' : 'span');
+  const chip = document.createElement(frame.paint ? 'canvas' : frame.overlay ? 'img' : 'span');
   if (frame.overlay) {
     chip.src = frame.overlay;
     chip.alt = '';
+  } else if (frame.paint) {
+    chip.width = 64;
+    chip.height = 192;
+    chip.setAttribute('aria-hidden', 'true');
+    drawStrip(chip, frame);
   } else {
     chip.style.setProperty('--swatch', frame.color);
     chip.setAttribute('aria-hidden', 'true');
